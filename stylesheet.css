@@ -182,7 +182,9 @@
 .update-checker-menu .update-checker-update-all-item {
     border-radius: 999px;
     padding: 4px 12px;
-    margin: 2px 8px;
+    /* Right margin matches the inset of the per-source Update buttons so the
+       pill doesn't hug the popup edge. */
+    margin: 2px 30px 2px 8px;
     background-color: #bfc7d5 !important; /* primary — Matugen */
     color: #29313c !important; /* on_primary — Matugen */
     border-color: transparent;
