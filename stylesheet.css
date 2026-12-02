@@ -175,6 +175,28 @@
     font-weight: 500;
 }
 
+/* The global "Update all" action is a button, not a full-width banner row.
+   !important is required because the shell theme sets color/background with
+   !important on .popup-menu .popup-menu-item (including :hover/:focus).
+   Inline Matugen colors are applied in indicator-theming.js on theme changes. */
+.update-checker-menu .update-checker-update-all-item {
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin: 2px 8px;
+    background-color: #bfc7d5 !important; /* primary — Matugen */
+    color: #29313c !important; /* on_primary — Matugen */
+    border-color: transparent;
+    border-width: 0;
+    font-weight: 500;
+}
+
+.update-checker-menu .update-checker-update-all-item:hover,
+.update-checker-menu .update-checker-update-all-item:focus,
+.update-checker-menu .update-checker-update-all-item:selected {
+    background-color: #d3dbe9 !important; /* primary lightened — Matugen */
+    color: #29313c !important;
+}
+
 /* — List container — PkgUpdateWidget.qml:397 StyledRect — Matugen surfaces
    GNOME: no outline border (was KDE-like), just filled surface */
 .update-checker-container {
