@@ -1722,6 +1722,12 @@ async function main() {
         '.update-checker-security-icon', '.update-checker-warning-icon',
         '.update-checker-stop-icon', '.update-checker-updating-label',
         '.update-checker-syncing-icon', '.update-checker-expand-button',
+        // Layout-sensitive rules must stay mirrored too: a Matugen theme swap
+        // reloads the generated CSS on top of stylesheet.css and would
+        // otherwise restore stale spacing / a banner-shaped Update all row.
+        '.update-checker-section-header', '.update-checker-subtitle',
+        '.update-checker-package-row', '.update-checker-menu .update-checker-info-row',
+        '.update-checker-menu .update-checker-update-all-item',
     ];
     const palette = {
         primary: '#111111', primary_container: '#222222', secondary: '#333333',
