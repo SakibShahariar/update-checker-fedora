@@ -30,6 +30,8 @@ import {
     createUpdateMarkerPath,
     buildMarkedCommand,
     readUpdateMarker,
+    extractLibdnfCacheDir,
+    deleteLibdnfCacheTree,
     getSourceConfigurationState,
     parseSourceTimeouts,
     parseExitCodeList,
@@ -876,6 +878,39 @@ async function main() {
         {invalidate: () => { invalidated++; }}),
         'destroyed indicator rejects completion finalization');
     assert(invalidated === 1, 'destroyed completion must not invalidate cache');
+
+    // Security self-heal: only a missing/corrupt repodata file inside the
+    // user's own libdnf5 cache authorizes clearing that repo directory.
+    const cacheErr = 'error: Security updates: cannot open file: (2) - No such file or directory ' +
+        '[/home/test/.cache/libdnf5/updates-6f655cd2c39e9765/repodata/' +
+        '55a7db-updateinfo.xml.zck]';
+    equal(extractLibdnfCacheDir(cacheErr, {homeDir: '/home/test'}),
+        '/home/test/.cache/libdnf5/updates-6f655cd2c39e9765',
+        'extracts the per-repo user cache directory from a libdnf5 read error');
+    equal(extractLibdnfCacheDir(cacheErr.replace('/home/test/', '/var/'), {homeDir: '/home/test'}),
+        null, 'never touches the system cache');
+    equal(extractLibdnfCacheDir(cacheErr.replace('/repodata/', '/solv/'), {homeDir: '/home/test'}),
+        null, 'only repodata cache failures are healed');
+    equal(extractLibdnfCacheDir(cacheErr.replace('cannot open file', 'permission denied'), {homeDir: '/home/test'}),
+        null, 'unrelated errors are left alone');
+    equal(extractLibdnfCacheDir('some error with no path', {homeDir: '/home/test'}),
+        null, 'errors without a bracketed path are ignored');
+    equal(extractLibdnfCacheDir(cacheErr.replace('updates-6f655cd2c39e9765', '../../etc'), {homeDir: '/home/test'}),
+        null, 'traversal or unexpected repo names are rejected');
+
+    // The deletion helper really removes a nested cache tree and refuses a
+    // missing path (so the retry only happens when a cache was cleared).
+    const tmpRoot = GLib.dir_make_tmp('uc-cache-test-XXXXXX');
+    const cacheRepo = GLib.build_filenamev([tmpRoot, 'repo-1', 'repodata']);
+    GLib.mkdir_with_parents(cacheRepo, 0o755);
+    GLib.file_set_contents(GLib.build_filenamev([cacheRepo, 'updateinfo.xml.zck']), 'x');
+    assert(deleteLibdnfCacheTree(GLib.build_filenamev([tmpRoot, 'repo-1'])),
+        'clears the nested repository cache directory');
+    assert(!GLib.file_test(GLib.build_filenamev([tmpRoot, 'repo-1']), GLib.FileTest.EXISTS),
+        'the cache directory is gone');
+    assert(!deleteLibdnfCacheTree(GLib.build_filenamev([tmpRoot, 'repo-1'])),
+        'a missing path does not count as a successful clear');
+    deleteLibdnfCacheTree(tmpRoot);
 
     // #60: terminal-agnostic completion via a marker file.
     const marker = createUpdateMarkerPath('Cargo', {tmpDir: '/tmp', nowMs: 1000, random: () => 0.5});
