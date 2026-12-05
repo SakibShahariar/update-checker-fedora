@@ -1763,7 +1763,6 @@ async function main() {
         '.update-checker-section-header', '.update-checker-subtitle',
         '.update-checker-package-row', '.update-checker-menu .update-checker-info-row',
         '.update-checker-menu .update-checker-update-all-item',
-        '.update-checker-menu .update-checker-action-item',
     ];
     const palette = {
         primary: '#111111', primary_container: '#222222', secondary: '#333333',

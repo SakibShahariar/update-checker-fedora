@@ -199,27 +199,6 @@
     color: #29313c !important;
 }
 
-/* Secondary action rows (Stop Updating / Dismiss errors / Run Update Script)
-   are compact pills too, with a muted surface instead of the primary accent. */
-.update-checker-menu .update-checker-action-item {
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin: 2px 8px;
-    background-color: rgba(42, 42, 43, 0.85) !important; /* surface_container_high */
-    color: #e4e2e3 !important; /* on_surface */
-    border-color: transparent;
-    border-width: 0;
-    font-size: 0.9em;
-    font-weight: 500;
-}
-
-.update-checker-menu .update-checker-action-item:hover,
-.update-checker-menu .update-checker-action-item:focus,
-.update-checker-menu .update-checker-action-item:selected {
-    background-color: rgba(66, 71, 78, 0.85) !important; /* secondary_container */
-    color: #e4e2e3 !important;
-}
-
 /* — List container — PkgUpdateWidget.qml:397 StyledRect — Matugen surfaces
    GNOME: no outline border (was KDE-like), just filled surface */
 .update-checker-container {
@@ -284,8 +263,8 @@
 }
 
 .update-checker-expand-button {
-    border-radius: 999px; /* compact pill, not a full-width banner */
-    padding: 4px 12px;
+    border-radius: 8px;
+    padding: 6px 12px;
     margin: 2px 4px;
     background-color: rgba(42, 42, 43, 0.85); /* surface_container_high @ 85% — Matugen */
     color: #c8c6c7; /* on_surface_variant — Matugen */
