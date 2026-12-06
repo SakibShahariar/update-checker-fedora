@@ -353,6 +353,26 @@
     margin: 2px 8px 2px 12px;
 }
 
+/* The reboot details trigger sits beside the real Reboot Now pill, so it must
+   read as plain status text rather than a second button. It stays clickable
+   (and focusable) for details, with only a faint hover/focus wash. */
+.update-checker-menu .update-checker-reboot-text-button {
+    background-color: transparent !important;
+    color: #e4e2e3 !important; /* on_surface */
+    border-color: transparent;
+    border-width: 0;
+    border-radius: 8px;
+    padding: 4px 6px;
+    margin: 2px 8px 2px 4px;
+    font-size: 0.9em;
+}
+
+.update-checker-menu .update-checker-reboot-text-button:hover,
+.update-checker-menu .update-checker-reboot-text-button:focus {
+    background-color: rgba(42, 42, 43, 0.85) !important; /* surface_container_high */
+    color: #ffffff !important;
+}
+
 .update-checker-menu .update-checker-action-item:hover,
 .update-checker-menu .update-checker-action-item:focus,
 .update-checker-menu .update-checker-action-item:selected,

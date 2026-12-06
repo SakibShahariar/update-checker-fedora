@@ -1765,6 +1765,7 @@ async function main() {
         '.update-checker-menu .update-checker-update-all-item',
         '.update-checker-menu .update-checker-action-item',
         '.update-checker-menu .update-checker-status-item',
+        '.update-checker-menu .update-checker-reboot-text-button',
     ];
     const palette = {
         primary: '#111111', primary_container: '#222222', secondary: '#333333',
