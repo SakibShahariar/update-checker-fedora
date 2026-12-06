@@ -325,22 +325,32 @@
     background-color: transparent;
 }
 
-/* Top-stack secondary actions/status (Stop Updating, Offline, Security,
-   Reboot required): compact right-aligned pills like "Update all", but with a
-   muted surface so the accent stays reserved for Update all / Reboot Now.
-   Placed after the stock popup-item rules so margin/padding win ties.
-   Inline Matugen colors are applied in indicator-theming.js. */
+/* Top-stack secondary pills with a muted surface so the accent stays reserved
+   for Update all / Reboot Now. Real actions (Stop Updating) align right like
+   Update all; status/details rows (Offline, Security, Reboot required) align
+   left as chips. Placed after the stock popup-item rules so margin/padding
+   win ties. Inline Matugen colors are applied in indicator-theming.js. */
 .update-checker-menu .update-checker-action-item,
 .update-checker-menu .update-checker-status-item {
     border-radius: 999px;
     padding: 4px 12px;
-    margin: 2px 30px 2px 8px;
     background-color: rgba(42, 42, 43, 0.85) !important; /* surface_container_high */
     color: #e4e2e3 !important; /* on_surface */
     border-color: transparent;
     border-width: 0;
     font-size: 0.9em;
     font-weight: 500;
+}
+
+/* Actions inset from the right edge (aligning with the per-source Update
+   buttons); status chips inset from the left edge (aligning with the section
+   titles below). */
+.update-checker-menu .update-checker-action-item {
+    margin: 2px 30px 2px 8px;
+}
+
+.update-checker-menu .update-checker-status-item {
+    margin: 2px 8px 2px 12px;
 }
 
 .update-checker-menu .update-checker-action-item:hover,
