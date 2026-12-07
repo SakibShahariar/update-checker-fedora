@@ -353,6 +353,27 @@
     margin: 2px 8px 2px 12px;
 }
 
+/* Restart is a consequential action, but it is secondary to installing updates.
+   Its base/hover colors are supplied from Matugen tokens in indicator.js. */
+.update-checker-menu .update-checker-reboot-action-button {
+    border-radius: 999px;
+    padding: 4px 12px;
+    border: none;
+    background-color: rgba(66, 71, 78, 0.85);
+    color: #e4e2e3;
+    transition-duration: 150ms;
+}
+
+.update-checker-menu .update-checker-reboot-action-button:hover,
+.update-checker-menu .update-checker-reboot-action-button:focus {
+    background-color: rgba(80, 86, 96, 0.95);
+    color: #ffffff;
+}
+
+.update-checker-menu .update-checker-reboot-action-button:active {
+    background-color: rgba(66, 71, 78, 0.95);
+}
+
 /* The reboot details trigger sits beside the real Reboot Now pill, so it must
    read as plain status text rather than a second button. It stays clickable
    (and focusable) for details, with only a faint hover/focus wash. */
