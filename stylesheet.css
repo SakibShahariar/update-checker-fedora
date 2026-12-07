@@ -80,7 +80,7 @@
 
 .update-checker-refresh-button {
     border-radius: 18px;
-    padding: 9px;
+    padding: 7px;
     color: #dbe3f1; /* on_primary_container — Matugen */
     transition-duration: 150ms;
 }
