@@ -99,9 +99,9 @@
 
 /* — Section header — PkgUpdateWidget.qml:293 accent + badge + button row */
 .update-checker-section-header {
-    spacing: 8px;
-    padding: 2px 2px;
-    min-height: 28px;
+    spacing: 7px;
+    padding: 1px 2px;
+    min-height: 26px;
 }
 
 /* Thin timing/cached subtitle below each source row — rendered as a separate
@@ -205,8 +205,8 @@
     border-radius: 12px;
     border: 1px solid rgba(71, 71, 72, 0.45); /* outline_variant @ 45% — Matugen */
     background-color: transparent;
-    padding: 4px;
-    margin-bottom: 10px;
+    padding: 3px;
+    margin-bottom: 6px;
     transition-duration: 200ms;
 }
 
@@ -217,7 +217,7 @@
 }
 
 .update-checker-package-row {
-    padding: 5px 10px;
+    padding: 4px 8px;
     spacing: 8px;
     transition-duration: 150ms;
 }
