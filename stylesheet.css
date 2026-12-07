@@ -34,6 +34,15 @@
  
 .update-checker-status-line {
     max-width: 420px;
+    color: rgba(228, 226, 230, 0.92); /* on_surface @ 92% — readable footer text */
+    font-size: 0.92em;
+}
+
+/* Footer divider: the theme default nearly vanishes over blurred wallpaper. */
+.update-checker-menu .popup-separator-menu-item-separator {
+    background-color: rgba(145, 144, 146, 0.55); /* outline @ 55% — Matugen */
+    height: 1px;
+    margin: 6px 32px;
 }
 
 /* — Header card — Matugen Material You — maps PkgUpdateWidget.qml:192
@@ -136,6 +145,7 @@
 
 .update-checker-section-icon {
     color: #c3c7cf; /* secondary — Matugen */
+    -st-icon-style: symbolic;
 }
 
 .update-checker-badge {
@@ -149,21 +159,23 @@
     transition-duration: 180ms;
 }
 
+/* Per-group Update buttons are tonal/secondary; the filled primary treatment
+   is reserved for the header's global Update all so the two don't compete. */
 .update-checker-update-button {
     border-radius: 999px; /* GNOME pill */
     padding: 4px 12px;
     border: none;
-    background-color: #bfc7d5; /* primary — Matugen */
-    color: #29313c; /* on_primary — Matugen */
+    background-color: rgba(66, 71, 78, 0.85); /* secondary_container @ 85% — Matugen */
+    color: #dfe2eb; /* on_secondary_container — Matugen */
     transition-duration: 150ms;
 }
 
 .update-checker-update-button:hover {
-    background-color: #d3dbe9; /* primary lightened — Matugen */
+    background-color: rgba(80, 86, 96, 0.95); /* secondary_container lightened */
 }
 
 .update-checker-update-button:active {
-    background-color: #e1e9f7;
+    background-color: rgba(88, 94, 104, 0.95);
 }
 
 .update-checker-update-button-box {
@@ -175,16 +187,14 @@
     font-weight: 500;
 }
 
-/* The global "Update all" action is a button, not a full-width banner row.
-   !important is required because the shell theme sets color/background with
-   !important on .popup-menu .popup-menu-item (including :hover/:focus).
+/* The global "Update all" primary pill lives in the header action cluster
+   next to Check now. !important is required because the shell theme sets
+   color/background with !important on popup buttons (including :hover/:focus).
    Inline Matugen colors are applied in indicator-theming.js on theme changes. */
 .update-checker-menu .update-checker-update-all-item {
     border-radius: 999px;
-    padding: 4px 12px;
-    /* Right margin matches the inset of the per-source Update buttons so the
-       pill doesn't hug the popup edge. */
-    margin: 2px 30px 2px 8px;
+    padding: 6px 14px;
+    margin: 0 4px;
     background-color: #bfc7d5 !important; /* primary — Matugen */
     color: #29313c !important; /* on_primary — Matugen */
     border-color: transparent;
@@ -233,8 +243,9 @@
 }
 
 .update-checker-package-version {
-    font-size: 0.85em;
-    color: #c3c7cf; /* secondary — Matugen */
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #e4e2e3; /* on_surface — Matugen (readable over blurred wallpaper) */
 }
 
 .update-checker-warning-icon {
@@ -355,23 +366,33 @@
 
 /* Restart is a consequential action, but it is secondary to installing updates.
    Its base/hover colors are supplied from Matugen tokens in indicator.js. */
+/* Reboot required + Restart share one warning banner (tertiary container)
+   instead of floating status text beside a neutral pill. Restarting is
+   destructive, so its button uses the error container tone. */
+.update-checker-menu .popup-menu-item.update-checker-reboot-banner {
+    background-color: rgba(59, 72, 88, 0.92) !important; /* tertiary_container @ 92% — Matugen */
+    border-radius: 12px;
+    margin: 6px 8px;
+    padding: 8px 10px;
+}
+
 .update-checker-menu .update-checker-reboot-action-button {
     border-radius: 999px;
     padding: 4px 12px;
     border: none;
-    background-color: rgba(66, 71, 78, 0.85);
-    color: #e4e2e3;
+    background-color: #93000a; /* error_container — Matugen */
+    color: #ffdad6; /* on_error_container — Matugen */
     transition-duration: 150ms;
 }
 
 .update-checker-menu .update-checker-reboot-action-button:hover,
 .update-checker-menu .update-checker-reboot-action-button:focus {
-    background-color: rgba(80, 86, 96, 0.95);
+    background-color: #a81c22; /* error_container lightened */
     color: #ffffff;
 }
 
 .update-checker-menu .update-checker-reboot-action-button:active {
-    background-color: rgba(66, 71, 78, 0.95);
+    background-color: #b3261e;
 }
 
 /* The reboot details trigger sits beside the real Reboot Now pill, so it must
@@ -379,7 +400,7 @@
    (and focusable) for details, with only a faint hover/focus wash. */
 .update-checker-menu .update-checker-reboot-text-button {
     background-color: transparent !important;
-    color: #e4e2e3 !important; /* on_surface */
+    color: #d6e4f7 !important; /* on_tertiary_container — sits on the reboot banner */
     border-color: transparent;
     border-width: 0;
     border-radius: 8px;
@@ -390,7 +411,7 @@
 
 .update-checker-menu .update-checker-reboot-text-button:hover,
 .update-checker-menu .update-checker-reboot-text-button:focus {
-    background-color: rgba(42, 42, 43, 0.85) !important; /* surface_container_high */
+    background-color: rgba(255, 255, 255, 0.10) !important;
     color: #ffffff !important;
 }
 

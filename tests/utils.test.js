@@ -629,6 +629,9 @@ async function main() {
     equal(parsePackageOutputLine('bash.x86_64 5.2.26-3.fc43 updates', 'dnf'),
         {name: 'bash.x86_64', version: '5.2.26-3.fc43'},
         'DNF parser should select the package and available version columns');
+    equal(parsePackageOutputLine('bash.x86_64 5.2.26-3.fc43 updates', 'auto'),
+        {name: 'bash.x86_64', version: '5.2.26-3.fc43'},
+        'auto parser should show the DNF available version, not the repo name');
     equal(parsePackageOutputLine('vokoscreenNG com.github.vkohaupt.vokoscreenNG 4.4.5 stable x86_64', 'flatpak'),
         {name: 'com.github.vkohaupt.vokoscreenNG', version: '4.4.5'},
         'Flatpak remote-ls parser should select the application ID and version columns');
@@ -687,14 +690,17 @@ async function main() {
         {name: '@deepseek-ai/dsh', version: '0.2.2-rc.5'},
         'npm --parseable should yield the package name and latest version');
     equal(parsePackageOutputLine('free-claude-code v6.19.6 [latest: 6.19.41]', 'auto'),
-        {name: 'free-claude-code', version: '6.19.41'},
-        'uv --outdated should yield the tool name and latest version');
+        {name: 'free-claude-code', version: '6.19.6 → 6.19.41'},
+        'uv --outdated should yield the tool name and old → new versions');
     equal(parsePackageOutputLine('serde serde 1.0.200 1.0.210 library', 'cargo'),
-        {name: 'serde', version: '1.0.210'},
-        'Cargo outdated parser should select the latest version column');
+        {name: 'serde', version: '1.0.200 → 1.0.210'},
+        'Cargo outdated parser should show old → new versions');
+    equal(parsePackageOutputLine('cargo-update v22.1.6 v22.1.7 Yes', 'auto'),
+        {name: 'cargo-update', version: '22.1.6 → 22.1.7'},
+        'cargo install-update list should show old → new versions, not the Yes flag');
     equal(parsePackageOutputLine('black v24.3.0 [latest: v24.4.2]', 'uv'),
-        {name: 'black', version: 'v24.4.2'},
-        'uv parser should select the explicit latest version');
+        {name: 'black', version: '24.3.0 → 24.4.2'},
+        'uv parser should show old → new versions');
     equal(parsePackageOutputLine('1.2.3 stable org.example.app', 'custom:3:1'),
         {name: 'org.example.app', version: '1.2.3'},
         'custom column mapping should support a package name that is not the first token');
@@ -1239,12 +1245,17 @@ async function main() {
     equal(rowOk, {
         badgeText: '3', accessibleName: 'DNF: 3 pending updates', badgeTooltip: null,
         subtitleText: 'Checked · just now',
-        subtitleTooltip: 'Last checked at DT1. Next check at C3601.', hasSubtitle: true,
-    }, 'row display state computes badge/subtitle/tooltip fields consistently');
+        subtitleTooltip: null, hasSubtitle: false,
+    }, 'fresh ok rows compute badge fields but hide the routine subtitle');
     equal(getRowDisplayState('DNF', {status: 'error', count: 0}, {}).badgeText, '!',
         'error rows show a ! badge');
-    assert(getRowDisplayState('DNF', {status: 'ok', count: 0, cached: true}, {}).subtitleText.includes('Cached'),
-        'cached rows include Cached in the subtitle');
+    assert(!getRowDisplayState('DNF', {status: 'ok', count: 0, cached: true}, {}).hasSubtitle,
+        'fresh cached rows hide the routine subtitle');
+    assert(getRowDisplayState('DNF', {status: 'ok', count: 0, cached: true},
+        {lastPoll: 1000, nowMs: 1000 + 7200 * 1000}).hasSubtitle,
+        'stale cached rows flag a subtitle');
+    assert(getRowDisplayState('DNF', {status: 'error', count: 0}, {}).hasSubtitle,
+        'failed rows flag a subtitle');
     assert(!getRowDisplayState('DNF', {status: 'ok', count: 0}, {compactRows: true}).hasSubtitle,
         'compact rows have no subtitle');
 
@@ -1263,7 +1274,8 @@ async function main() {
     };
     assert(updateSourceRowDisplay(fakeIndicator, 'DNF'), 'in-place updater should succeed with widgets present');
     equal(fakeCount.text, '7', 'badge text updated in place');
-    equal(fakeSubtitle.text, 'Checked · just now · Cached', 'subtitle updated in place');
+    equal(fakeSubtitle.text, 'Checked · just now', 'subtitle updated in place');
+    assert(!fakeSubItem.visible, 'fresh cached subtitle item is hidden');
     assert(!updateSourceRowDisplay(fakeIndicator, 'Missing'), 'missing result returns false');
 
     const allFi = {
@@ -1766,6 +1778,10 @@ async function main() {
         '.update-checker-menu .update-checker-action-item',
         '.update-checker-menu .update-checker-status-item',
         '.update-checker-menu .update-checker-reboot-text-button',
+        '.update-checker-menu .popup-menu-item.update-checker-reboot-banner',
+        '.update-checker-menu .update-checker-reboot-action-button',
+        '.update-checker-status-line',
+        '.update-checker-menu .popup-separator-menu-item-separator',
     ];
     const palette = {
         primary: '#111111', primary_container: '#222222', secondary: '#333333',
