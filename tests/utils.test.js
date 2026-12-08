@@ -52,6 +52,7 @@ import {
     isFlatpakCacheFailure,
     parseFlatpakUpdatingLine,
     migrateLegacyFlatpakCommands,
+    migrateLegacyDnfCheckCommands,
     getNextSourceCheckAt,
     getSecurityNotificationDelta,
     parseSecurityAdvisories,
@@ -681,6 +682,29 @@ async function main() {
     migrateLegacyFlatpakCommands(blocking);
     equal(blocking.sources[0], nonblockCheck,
         'blocking Flatpak refresh must be upgraded to non-blocking single-flight');
+
+    // DNF preset migration: the old grep counted "Obsoleting packages" lines
+    // as updates (e.g. NetworkManager stayed pending forever). The modern
+    // command keeps only the Upgrades section.
+    const dnfLegacy = "DNF|dnf check-update -q --refresh --color=never | grep -E '^\\S+\\.\\S+\\s'";
+    const dnfModern = "DNF|dnf check-update -q --refresh --color=never | awk '/^Upgrades/{f=1;next} /^Obsoleting/{f=0} f' | grep -E '^\\S+\\.\\S+\\s'";
+    const dnfSettings = {
+        sources: [dnfLegacy, 'Custom|echo hi'],
+        'security-check-command':
+            "dnf check-update -q --refresh --security --color=never | grep -E '^\\S+\\.\\S+\\s'",
+        set_strv(key, values) { this[key] = values; },
+        get_strv(key) { return this[key]; },
+        set_string(key, value) { this[key] = value; },
+        get_string(key) { return this[key]; },
+    };
+    migrateLegacyDnfCheckCommands(dnfSettings);
+    equal(dnfSettings.sources[0], dnfModern,
+        'legacy DNF check upgrades to the Upgrades-section-only command');
+    equal(dnfSettings.sources[1], 'Custom|echo hi',
+        'non-DNF sources are left untouched by the DNF migration');
+    assert(dnfSettings['security-check-command'].includes("/^Upgrades/") &&
+        dnfSettings['security-check-command'].includes('--security'),
+        'legacy security check upgrades to the Upgrades-section-only command');
     equal(parsePackageOutputLine('vite 5.4.10 5.4.11 6.0.1 node_modules/vite', 'npm'),
         {name: 'vite', version: '6.0.1'},
         'npm outdated parser should select the latest version column');

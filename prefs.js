@@ -18,7 +18,7 @@ function setAccessibleName(widget, name) {
 const PRESET_SOURCES = [
     {
         name: 'DNF',
-        command: "dnf check-update -q --refresh --color=never | grep -E '^\\S+\\.\\S+\\s'",
+        command: "dnf check-update -q --refresh --color=never | awk '/^Upgrades/{f=1;next} /^Obsoleting/{f=0} f' | grep -E '^\\S+\\.\\S+\\s'",
         updateCommand: 'doas dnf update --refresh -y && doas dnf autoremove -y',
         interval: 60,
         blurb: 'Fedora/RHEL packages · every 60 min',
